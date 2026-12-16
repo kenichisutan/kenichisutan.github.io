@@ -1,0 +1,17 @@
+{
+  "tar": {
+    "reason": "Only under nitropack > @vercel/nft > @mapbox/node-pre-gyp, which loads tar solely in its install/package commands; the build only uses its path lookup, so no archive is ever extracted. No tar 7.x fix exists and node-pre-gyp 2.0.3 (latest) requires ^7.",
+    "reviewed": "2026-12-16",
+    "expires": "2027-03-16"
+  },
+  "zod": {
+    "reason": "Only used by @nuxt/content at build time to validate this repo's own front matter, never on visitor input. The fix is zod 4.6.6+, but @nuxt/content 3.17.0 (latest) requires zod ^3.",
+    "reviewed": "2026-12-16",
+    "expires": "2027-03-16"
+  },
+  "@nuxt/content": {
+    "reason": "Flagged only because it depends on zod; see the zod entry.",
+    "reviewed": "2026-12-16",
+    "expires": "2027-03-16"
+  }
+}

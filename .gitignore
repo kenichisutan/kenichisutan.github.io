@@ -1,3 +1,24 @@
+# Dependencies and build output
+node_modules/
+.nuxt/
+.output/
+.data/
+.nitro/
+.cache/
+dist
+
+# Environment files never get committed
+.env
+.env.*
+!.env.example
+
+# Local-only drafts (the template is the one tracked file)
+content/drafts/*
+!content/drafts/TEMPLATE.md
+
+# Logs
+*.log
+
 # macOS
 .DS_Store
 .AppleDouble
