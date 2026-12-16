@@ -1,11 +1,21 @@
 // Fails when any committed media still carries metadata that could leak location or identity.
-import { open, readdir, stat } from 'node:fs/promises';
+import { open, readdir, readFile, stat } from 'node:fs/promises';
 import { extname, join, relative } from 'node:path';
 import exifr from 'exifr';
 
 const ROOTS = ['public', 'content'];
 const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif', '.tif', '.tiff', '.avif']);
 const AUDIO_CHECKS = { '.mp3': hasId3Tags, '.flac': hasFlacComments, '.wav': hasWavInfo };
+// exifr always reports a PNG's IHDR header; these describe the pixels, not the person.
+const PNG_STRUCTURE = new Set([
+  'ImageWidth',
+  'ImageHeight',
+  'BitDepth',
+  'ColorType',
+  'Compression',
+  'Filter',
+  'Interlace',
+]);
 const UNVERIFIABLE_AUDIO = new Set(['.m4a', '.aac', '.ogg', '.opus', '.aiff', '.wma']);
 
 async function* walk(dir) {
@@ -33,10 +43,40 @@ async function readBytes(path, position, length) {
   }
 }
 
+const PNG_METADATA_CHUNKS = new Set(['tEXt', 'zTXt', 'iTXt', 'eXIf', 'tIME']);
+
+async function pngMetadataChunks(path) {
+  const { size } = await stat(path);
+  const found = [];
+  let offset = 8;
+  while (offset + 8 <= size) {
+    const header = await readBytes(path, offset, 8);
+    const type = header.toString('latin1', 4, 8);
+    if (PNG_METADATA_CHUNKS.has(type)) found.push(type);
+    offset += 12 + header.readUInt32BE(0);
+  }
+  return found;
+}
+
 async function imageProblem(path) {
-  const data = await exifr.parse(path, { tiff: true, exif: true, gps: true, xmp: true, iptc: true, icc: false });
-  if (!data || Object.keys(data).length === 0) return null;
-  return data.latitude !== undefined ? 'GPS location in metadata' : 'EXIF/XMP/IPTC metadata present';
+  if (extname(path).toLowerCase() === '.png') {
+    const chunks = await pngMetadataChunks(path);
+    if (chunks.length) return `PNG metadata chunks (${chunks.join(', ')})`;
+  }
+  // exifr's file-path reader breaks on Node 26, so hand it the bytes.
+  const data = await exifr.parse(await readFile(path), {
+    tiff: true,
+    exif: true,
+    gps: true,
+    xmp: true,
+    iptc: true,
+    icc: false,
+  });
+  const fields = Object.keys(data ?? {}).filter((key) => !PNG_STRUCTURE.has(key));
+  if (fields.length === 0) return null;
+  return data.latitude !== undefined
+    ? 'GPS location in metadata'
+    : `metadata present (${fields.slice(0, 5).join(', ')})`;
 }
 
 async function hasId3Tags(path) {
