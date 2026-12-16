@@ -1,5 +1,5 @@
 {
   "extends": "../.nuxt/tsconfig.app.json",
   "compilerOptions": { "noEmit": true },
-  "include": ["./**/*.ts", "../app/lib/**/*.ts"]
+  "include": ["./**/*.ts", "../app/lib/**/*.ts", "../shared/**/*.ts"]
 }
