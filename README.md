@@ -30,6 +30,7 @@ A pre-commit hook runs lint, format check and the media check.
 ## Writing content
 
 - **Site name:** `site.name` in `app/app.config.ts`.
+- **Show or hide sections:** `SECTIONS` in `shared/sections.ts`. A section set to `false` disappears from the menu, is left out of the build, and its pages return 404.
 - **Drafts:** copy `content/drafts/TEMPLATE.md` and write in `content/drafts/`. That folder is gitignored and never built, so drafts stay private.
 - **Blog posts:** move a finished draft into `content/blog/` to publish it.
 - **Music:** add a Markdown file to `content/music/` with `title`, `date` and `audio` (a path under `public/`).

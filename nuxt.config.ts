@@ -1,3 +1,5 @@
+import { hiddenSectionPaths } from './shared/sections';
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-16',
   modules: ['@nuxt/content', '@nuxt/eslint', '@vueuse/nuxt'],
@@ -27,7 +29,7 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: 'github_pages',
-    prerender: { crawlLinks: true, routes: ['/'] },
+    prerender: { crawlLinks: true, routes: ['/'], ignore: hiddenSectionPaths() },
   },
 
   typescript: {

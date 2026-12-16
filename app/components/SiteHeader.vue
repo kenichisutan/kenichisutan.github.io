@@ -1,24 +1,29 @@
 <script setup lang="ts">
+import { SECTIONS, type SectionKey } from '#shared/sections';
+
 interface NavItem {
   readonly label: string;
   readonly to: string;
+  readonly section: SectionKey;
 }
 
 const { site } = useAppConfig();
 
 const NAV_ITEMS: readonly NavItem[] = [
-  { label: 'Blog', to: '/blog' },
-  { label: 'Music', to: '/music' },
-  { label: 'Photos', to: '/photos' },
+  { label: 'Blog', to: '/blog', section: 'blog' },
+  { label: 'Music', to: '/music', section: 'music' },
+  { label: 'Photos', to: '/photos', section: 'photos' },
 ];
+
+const visibleItems = NAV_ITEMS.filter((item) => SECTIONS[item.section]);
 </script>
 
 <template>
   <header class="container header">
     <NuxtLink to="/" class="brand">{{ site.name }}</NuxtLink>
-    <nav aria-label="Main">
+    <nav v-if="visibleItems.length" aria-label="Main">
       <ul>
-        <li v-for="item in NAV_ITEMS" :key="item.to">
+        <li v-for="item in visibleItems" :key="item.to">
           <NuxtLink :to="item.to">{{ item.label }}</NuxtLink>
         </li>
       </ul>
