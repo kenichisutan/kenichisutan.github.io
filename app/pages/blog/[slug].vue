@@ -17,6 +17,7 @@ useSeoMeta({ title: post.value.title, description: post.value.description });
       <time class="muted" :datetime="post.date">{{ formatDate(post.date) }}</time>
     </header>
     <ContentRenderer :value="post" class="prose" />
+    <p class="disclaimer muted">all opinions are my own.</p>
     <NuxtLink to="/blog">← All posts</NuxtLink>
   </article>
 </template>
@@ -32,6 +33,14 @@ h1 {
 }
 
 .prose {
+  margin-bottom: 2rem;
+}
+
+.disclaimer {
   margin-bottom: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  font-style: italic;
 }
 </style>
