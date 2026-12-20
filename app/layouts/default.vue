@@ -11,7 +11,7 @@ const { site } = useAppConfig();
       <slot />
     </main>
     <footer class="container footer muted">
-      <small>© {{ new Date().getFullYear() }} {{ site.name }}</small>
+      <small>© {{ new Date().getFullYear() }} {{ site.name }} · <ContactEmail /></small>
     </footer>
     <AudioPlayerBar />
   </div>
