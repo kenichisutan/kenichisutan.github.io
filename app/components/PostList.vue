@@ -8,7 +8,10 @@ defineProps<{ posts: readonly BlogCollectionItem[] }>();
   <ul class="posts">
     <li v-for="post in posts" :key="post.path">
       <NuxtLink :to="post.path">{{ post.title }}</NuxtLink>
-      <time class="muted" :datetime="post.date">{{ formatDate(post.date) }}</time>
+      <span class="muted">
+        <time :datetime="post.date">{{ formatDate(post.date) }}</time>
+        <template v-if="post.readingTime"> │ {{ post.readingTime }} min read</template>
+      </span>
     </li>
   </ul>
 </template>
@@ -38,7 +41,7 @@ a:hover {
   color: var(--accent);
 }
 
-time {
+.muted {
   font-variant-numeric: tabular-nums;
 }
 </style>

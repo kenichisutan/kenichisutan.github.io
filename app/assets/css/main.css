@@ -1,28 +1,41 @@
+/* Dark is the default; light comes from the system setting or the header toggle (data-theme). */
 :root {
-  --bg: #0e0e10;
-  --surface: #17171b;
-  --border: #2a2a30;
-  --text: #ececf1;
-  --muted: #9a9aa6;
-  --accent: #ff7a59;
+  --bg: #1e1e1e;
+  --surface: #262626;
+  --border: #333333;
+  --text: #ececec;
+  --muted: #a3a3a3;
+  --accent: #8b8dda;
   --radius: 10px;
   --content-width: 46rem;
   --player-height: 4rem;
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-logo: 'Times New Roman', Times, serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: light) {
-  :root {
-    --bg: #fafaf7;
-    --surface: #ffffff;
-    --border: #e4e4df;
+  :root:not([data-theme='dark']) {
+    --bg: #ffffff;
+    --surface: #f4f4f5;
+    --border: #e4e4e7;
     --text: #1b1b1f;
     --muted: #5f5f6b;
-    --accent: #d9481f;
+    --accent: #2e3192;
     color-scheme: light;
   }
+}
+
+:root[data-theme='light'] {
+  --bg: #ffffff;
+  --surface: #f4f4f5;
+  --border: #e4e4e7;
+  --text: #1b1b1f;
+  --muted: #5f5f6b;
+  --accent: #2e3192;
+  color-scheme: light;
 }
 
 *,
@@ -45,11 +58,13 @@ body {
 
 a {
   color: var(--accent);
-  text-underline-offset: 0.2em;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }
 
 a:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-style: solid;
 }
 
 :focus-visible {
@@ -85,6 +100,72 @@ pre {
 
 .muted {
   color: var(--muted);
+}
+
+/* Genkō-style letter boxes shared by the logo, nav and theme switch. */
+.boxed {
+  display: flex;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-logo);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.boxed-cell {
+  display: grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 2.125rem;
+  border-right: 1.5px solid var(--accent);
+}
+
+.boxed-cell:last-child {
+  border-right: 0;
+}
+
+/* Boxed links (logo, nav) fill in on hover, like the active theme box. */
+a.boxed:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+a.boxed:hover .boxed-cell {
+  border-right-color: var(--bg);
+}
+
+/* A stretched box pokes past the frame; keep that overhang blue while the inside turns white. */
+a.boxed:hover .boxed-cell.tall {
+  border-image: linear-gradient(to bottom, var(--accent) 10%, var(--bg) 10% 90%, var(--accent) 90%) 1;
+}
+
+.prose {
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.7;
+}
+
+.prose h2,
+.prose h3 {
+  font-family: var(--font-sans);
+  line-height: 1.3;
+}
+
+/* Nuxt Content wraps headings in self-links; they shouldn't look like body links. */
+.prose :is(h2, h3) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.prose > p:first-child::first-letter {
+  float: left;
+  padding: 0.3rem 0.5rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 3.9rem;
+  font-weight: 700;
+  line-height: 0.8;
 }
 
 .visually-hidden {

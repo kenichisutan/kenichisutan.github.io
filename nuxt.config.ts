@@ -1,4 +1,6 @@
+import { readingMinutes } from './shared/reading-time';
 import { hiddenSectionPaths } from './shared/sections';
+import { THEME_BOOT_SCRIPT } from './shared/theme';
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-16',
@@ -19,12 +21,21 @@ export default defineNuxtConfig({
         { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
       ],
+      // Runs before first paint so a saved theme never flashes the wrong colours.
+      script: [{ innerHTML: THEME_BOOT_SCRIPT, tagPosition: 'head' }],
     },
   },
 
   content: {
     // Node 26 ships a stable built-in SQLite, so no native addon is needed.
     experimental: { sqliteConnector: 'native' },
+  },
+
+  hooks: {
+    'content:file:afterParse'({ file, content, collection }) {
+      if (collection.name !== 'blog' || typeof file.body !== 'string') return;
+      content.readingTime = readingMinutes(file.body);
+    },
   },
 
   nitro: {

@@ -14,7 +14,10 @@ useSeoMeta({ title: post.value.title, description: post.value.description });
   <article v-if="post" class="post">
     <header>
       <h1>{{ post.title }}</h1>
-      <time class="muted" :datetime="post.date">{{ formatDate(post.date) }}</time>
+      <p class="meta muted">
+        <time :datetime="post.date">{{ formatDate(post.date) }}</time>
+        <template v-if="post.readingTime"> │ {{ post.readingTime }} min read</template>
+      </p>
     </header>
     <ContentRenderer :value="post" class="prose" />
     <p class="disclaimer muted">all opinions are my own.</p>
@@ -30,6 +33,10 @@ header {
 h1 {
   margin-bottom: 0.25rem;
   line-height: 1.2;
+}
+
+.meta {
+  margin: 0;
 }
 
 .prose {

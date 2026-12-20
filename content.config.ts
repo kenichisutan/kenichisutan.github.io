@@ -8,6 +8,8 @@ export default defineContentConfig({
       schema: z.object({
         date: z.string().date(),
         tags: z.array(z.string()).default([]),
+        // Filled in at build time from the word count; never set by hand.
+        readingTime: z.number().int().positive().optional(),
       }),
     }),
     music: defineCollection({
